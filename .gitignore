@@ -1,0 +1,40 @@
+## Build outputs
+bin/
+obj/
+
+## VS caches/metadata
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## NuGet
+*.nupkg
+# Keep packages.config; ignore global packages cache
+# (packages/ folder is not used in modern NuGet restore)
+# If you have a packages/ folder, uncomment next line:
+# packages/
+
+## Logs
+*.log
+
+## Rider / JetBrains (if you ever open with Rider)
+.idea/
+*.DotSettings.user
+
+## Coverage / test artifacts (if added later)
+TestResult*/
+*.coverage
+*.coveragexml
+
+## Publish / deployment
+*.PublishSettings
+
+## Local tooling
+.vscode/

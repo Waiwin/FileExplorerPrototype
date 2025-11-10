@@ -1,0 +1,77 @@
+﻿<Window x:Class="FileExplorerPrototype.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FileExplorerPrototype"
+        mc:Ignorable="d"
+        Title="File Explorer Prototype" Height="600" Width="1050">
+
+    <Window.Resources>
+    
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,130">
+            <StackPanel Orientation="Horizontal" Height="38">
+                <TextBlock Text="Path:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox Width="420" Text="{Binding PathText, UpdateSourceTrigger=PropertyChanged}" Height="27"/>
+                <TextBlock Text="Filter:" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                <TextBox Width="140" Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" Height="29"/>
+                <CheckBox Content="Include subfolders" Margin="12,0,0,0" Height="29" IsChecked="{Binding IncludeSubdirectories}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Height="48" Margin="8,0,0,0">
+                <Button Content="Search" Width="77" Height="30" Padding="1,1,1,1" Command="{Binding SearchCommand}"/>
+                <Label />
+                <Button Content="Clear" Width="77" Height="30" Command="{Binding ClearCommand}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Margin="0,53,0,0" Grid.RowSpan="2">
+            <DataGrid ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedItem}">
+                <DataGrid.InputBindings>
+                    <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding OpenSelectedCommand}"/>
+                </DataGrid.InputBindings>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Open" Command="{Binding OpenSelectedCommand}"/>
+                        <MenuItem Header="Open Containing Folder" Command="{Binding RevealSelectedCommand}"/>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="2*"/>
+                    <DataGridTextColumn Header="Directory" Binding="{Binding Directory}" Width="3*"/>
+                    <DataGridTextColumn Header="Ext" Binding="{Binding Extension}" Width="1*"/>
+                    <DataGridTextColumn Header="Size (bytes)" Binding="{Binding SizeBytes}" Width="0.8*"/>
+                    <DataGridTextColumn Header="Modified" Width="180">
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="LastWriteTime" StringFormat="{}{0:yyyy-MM-dd HH:mm}"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+        
+        <!-- Status bar -->
+        <StatusBar Grid.Row="2">
+            <StatusBarItem>
+                <TextBlock Text="{Binding Status}"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="{Binding Results.Count, StringFormat=Items: {0}}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+
+</Window>
